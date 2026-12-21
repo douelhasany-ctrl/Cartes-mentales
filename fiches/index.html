@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fiches de comptabilité des fusions</title>
+<meta name="claude:search" content="Fiches de révision de comptabilité sur les fusions et opérations assimilées (DSCG). Pour chaque cours et chaque cas : écritures comptables en tableaux débit/crédit, astuces de calcul, explication de chaque écriture et pourquoi pas l'alternative. Navigation par chapitre, recherche, mode test qui cache les explications. Aussi appelé cahier de révision ou fiches d'écritures.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600&display=swap">
+<style>
+/* Layout: sticky sidebar of chapters and fiches on the left, one fiche at a time on the right; journal entries drawn as debit/credit tables */
+:root{
+  --bg:#f3f5f7; --panel:#ffffff; --fg:#1d2733; --muted:#596574; --line:#d6dce3; --soft:#eaeef2;
+  --accent:#0f6e63; --accent-ink:#ffffff;
+  --key-bg:#e5eefb; --key-fg:#1d3f73; --tip-bg:#e2f3ea; --tip-fg:#17573a; --trap-bg:#fbebe0; --trap-fg:#8a3b0d;
+  --je-head:#e2ebe9; --why-bg:#f6f8fa;
+  --font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; --display:"Space Grotesk",Inter,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12171d; --panel:#1a2129; --fg:#e4e9ef; --muted:#9aa6b4; --line:#2c3642; --soft:#222b35;
+  --accent:#4fc2b1; --accent-ink:#0c1a18;
+  --key-bg:#1b2b45; --key-fg:#a9c8f5; --tip-bg:#173226; --tip-fg:#a6e0c0; --trap-bg:#3a2515; --trap-fg:#f1bf97;
+  --je-head:#1f3330; --why-bg:#1f262e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171d; --panel:#1a2129; --fg:#e4e9ef; --muted:#9aa6b4; --line:#2c3642; --soft:#222b35;
+  --accent:#4fc2b1; --accent-ink:#0c1a18;
+  --key-bg:#1b2b45; --key-fg:#a9c8f5; --tip-bg:#173226; --tip-fg:#a6e0c0; --trap-bg:#3a2515; --trap-fg:#f1bf97;
+  --je-head:#1f3330; --why-bg:#1f262e; color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--font);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 40px}
+button,input{font:inherit;color:inherit}
+button{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;min-height:34px}
+button:hover{background:var(--soft)}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header.top{max-width:1200px;margin:0 auto 14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+h1{margin:0;font:600 22px/1.2 var(--display);letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--muted);font-size:13px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.search{width:230px;max-width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.tog[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:290px minmax(0,1fr);gap:20px;align-items:start}
+nav{position:sticky;top:max(10px,env(safe-area-inset-top,0px));max-height:calc(100vh - 24px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 8px}
+nav h2{font:600 11.5px/1.3 var(--font);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:12px 8px 4px}
+nav h2:first-child{margin-top:2px}
+nav a{display:flex;gap:8px;align-items:baseline;padding:6px 8px;border-radius:6px;color:var(--fg);text-decoration:none;font-size:13.5px;line-height:1.35}
+nav a:hover{background:var(--soft)}
+nav a[aria-current="true"]{background:var(--accent);color:var(--accent-ink)}
+nav .k{flex:none;font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;opacity:.75;min-width:30px}
+#menu{display:none}
+main{min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.crumb{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+h3.t{margin:4px 0 12px;font:600 26px/1.2 var(--display);letter-spacing:-.01em;text-wrap:balance}
+.essence{background:var(--soft);border-radius:8px;padding:12px 14px;margin:0 0 18px}
+.essence b{display:block;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.blk{margin:0 0 14px;max-width:78ch}
+.blk.wide{max-width:none}
+.blk p{margin:0}
+.blk ul,.blk ol{margin:0;padding-left:22px}
+.blk li{margin:2px 0}
+.box{border-radius:8px;padding:10px 14px;max-width:78ch}
+.box .h{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;display:block;margin-bottom:1px}
+.key{background:var(--key-bg);color:var(--key-fg)}.tip{background:var(--tip-bg);color:var(--tip-fg)}.trap{background:var(--trap-bg);color:var(--trap-fg)}
+.lab{font:600 13px/1.3 var(--font);margin:0 0 6px}
+.data,.calc{border:1px solid var(--line);border-radius:8px;padding:10px 14px;max-width:78ch}
+.data .lab,.calc .lab{color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:11.5px}
+.calc .ln{font-variant-numeric:tabular-nums;padding:1px 0}
+.calc .ln:last-of-type{font-weight:600}
+.calc .why{margin-top:8px}
+.why{background:var(--why-bg);border-radius:8px;padding:9px 12px;font-size:14px}
+.why b.t{display:block;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin-bottom:1px}
+.why.no b.t{color:var(--trap-fg)}
+.tw{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.je{border:1px solid var(--line);border-radius:10px;overflow:hidden;max-width:820px}
+.je .lab{margin:0;padding:9px 14px;background:var(--je-head)}
+.je th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;padding:6px 14px;border-bottom:1px solid var(--line)}
+.je td{padding:6px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.je th.n,.je td.n{text-align:right;white-space:nowrap;width:110px}
+.je td.cr{padding-left:34px}
+.je tfoot td{font-size:12.5px;color:var(--muted);border-bottom:0}
+.je .ex{padding:10px 14px;display:grid;gap:8px}
+details>summary{cursor:pointer;list-style:none;font-size:13px;color:var(--accent);font-weight:600;padding:2px 0}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸ "}details[open]>summary::before{content:"▾ "}
+.cmp{border:1px solid var(--line);border-radius:8px}
+.cmp .lab{padding:9px 12px;margin:0;background:var(--soft)}
+.cmp th,.cmp td{padding:7px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:top;font-size:14px}
+.cmp th{font-size:12px;color:var(--muted);font-weight:600}
+.cmp td:first-child{font-weight:500}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:20px}
+.empty{padding:30px;color:var(--muted)}
+mark{background:var(--trap-bg);color:inherit;border-radius:3px}
+@media (max-width:860px){
+ .wrap{grid-template-columns:minmax(0,1fr)}
+ nav{position:static;max-height:none;display:none}
+ nav.open{display:block}
+ #menu{display:inline-block}
+ .card{padding:16px 14px}h3.t{font-size:22px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><h1>Fiches de comptabilité · fusions</h1><div class="sub" id="sub">Chargement des fiches…</div></div>
+  <div class="tools">
+    <button id="menu" aria-expanded="false">Sommaire</button>
+    <input class="search" id="q" type="search" placeholder="Rechercher (soulte, mali, 456…)" aria-label="Rechercher dans les fiches" autocomplete="off">
+    <button class="tog" id="test" aria-pressed="false" title="Cache les explications : essayez d'expliquer chaque écriture avant de les révéler">Mode test</button>
+  </div>
+</header>
+<div class="wrap">
+  <nav id="nav" aria-label="Sommaire des fiches"></nav>
+  <main id="main"><div class="card empty">Chargement…</div></main>
+</div>
+<script>
+(function(){
+const CH=["Cadre juridique et évaluation","Principes de comptabilisation","Valeurs réelles","Valeurs comptables","Boni et mali de fusion","Fusion-création, sans échange, TUP, apports partiels et scissions"];
+let F=[],cur=null,test=false,query='';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+const num=s=>{const t=String(s||'').replace(/[\s\u00a0\u202f]/g,'').replace(',','.');return t===''?0:(/^-?\d+(\.\d+)?$/.test(t)?parseFloat(t):NaN)};
+const fmt=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+function hl(h){ if(!query||query.length<2) return h; const q=query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); return h.replace(new RegExp('(?![^<]*>)('+q+')','gi'),'<mark>$1</mark>') }
+function why(t,x,no){return x?`<div class="why${no?' no':''}"><b class="t">${t}</b>${md(x)}</div>`:''}
+function block(b){
+  switch(b.t){
+  case 'p': return `<div class="blk"><p>${md(b.x)}</p></div>`;
+  case 'list': return `<div class="blk"><ul>${(b.items||[]).map(i=>`<li>${md(i)}</li>`).join('')}</ul></div>`;
+  case 'key': return `<div class="blk"><div class="box key"><span class="h">À retenir</span>${md(b.x)}</div></div>`;
+  case 'tip': return `<div class="blk"><div class="box tip"><span class="h">Astuce</span>${md(b.x)}</div></div>`;
+  case 'trap': return `<div class="blk"><div class="box trap"><span class="h">Piège</span>${md(b.x)}</div></div>`;
+  case 'data': return `<div class="blk"><div class="data"><div class="lab">${esc(b.title||'Données')}</div><ul>${(b.lines||[]).map(i=>`<li>${md(i)}</li>`).join('')}</ul></div></div>`;
+  case 'calc': return `<div class="blk"><div class="calc"><div class="lab">${esc(b.title||'Calcul')}</div>${(b.lines||[]).map(l=>`<div class="ln">${md(l)}</div>`).join('')}${b.why?`<details class="why-d" open><summary>Pourquoi ce calcul</summary>${why('Pourquoi',b.why)}</details>`:''}</div></div>`;
+  case 'steps': return `<div class="blk"><div class="lab">${esc(b.title||'Méthode')}</div><ol>${(b.items||[]).map(i=>`<li>${md(String(i).replace(/^\d+\.\s*/,''))}</li>`).join('')}</ol></div>`;
+  case 'compare': {
+    const cols=b.cols||[]; const head=`<tr><th></th>${cols.map(c=>`<th>${md(c)}</th>`).join('')}</tr>`;
+    return `<div class="blk wide"><div class="cmp"><div class="lab">${esc(b.title||'')}</div><div class="tw"><table>${head}${(b.rows||[]).map(r=>`<tr>${r.map(c=>`<td>${md(c)}</td>`).join('')}</tr>`).join('')}</table></div></div></div>`}
+  case 'je': {
+    let D=0,C=0,ok=true;
+    const rows=(b.rows||[]).map(r=>{const d=num(r[1]),c=num(r[2]); if(isNaN(d)||isNaN(c)) ok=false; else {D+=d;C+=c}
+      return `<tr><td class="${r[1]?'':'cr'}">${md(r[0])}</td><td class="n">${esc(r[1])}</td><td class="n">${esc(r[2])}</td></tr>`}).join('');
+    const foot=ok?`<tfoot><tr><td>Total ${D===C?'· équilibré':'· attention : écart'}</td><td class="n">${fmt(D)}</td><td class="n">${fmt(C)}</td></tr></tfoot>`:'';
+    return `<div class="blk wide"><div class="je"><div class="lab">${md(b.title||'Écriture')}</div><div class="tw"><table><thead><tr><th>Compte</th><th class="n">Débit</th><th class="n">Crédit</th></tr></thead><tbody>${rows}</tbody>${foot}</table></div>${(b.why||b.notwhy)?`<div class="ex"><details class="why-d" ${test?'':'open'}><summary>Pourquoi cette écriture</summary>${why('Pourquoi',b.why)}${why('Pourquoi pas autrement',b.notwhy,true)}</details></div>`:''}</div></div>`}
+  default: return '';
+  }
+}
+function render(){
+  const f=F.find(x=>x.id===cur)||F[0]; if(!f){ $('main').innerHTML='<div class="card empty">Aucune fiche.</div>'; return }
+  cur=f.id; const i=F.indexOf(f);
+  const html=`<article class="card"><div class="crumb">${esc(f.chap)} · ${f.kind==='cas'?'Cas':'Cours'} ${esc(f.src||'')}</div><h3 class="t">${esc(f.title)}</h3><div class="essence"><b>L'idée à comprendre</b>${md(f.essence||'')}</div>${(f.blocks||[]).map(block).join('')}</article>
+  <div class="pn"><button id="pv" ${i<=0?'disabled':''}>← Fiche précédente</button><button id="nx" ${i>=F.length-1?'disabled':''}>Fiche suivante →</button></div>`;
+  $('main').innerHTML=hl(html);
+  $('pv').onclick=()=>go(F[i-1].id); $('nx').onclick=()=>go(F[i+1].id);
+  document.querySelectorAll('#nav a').forEach(a=>a.setAttribute('aria-current',String(a.dataset.id===cur)));
+  document.title=f.title+' · fiches de comptabilité';
+}
+function nav(){
+  let h='';
+  const list=F.filter(f=>!query||query.length<2||f._t.includes(query.toLowerCase()));
+  CH.forEach(c=>{const g=list.filter(f=>f.chap===c); if(!g.length) return; h+=`<h2>${esc(c)}</h2>`+g.map(f=>`<a href="#${esc(f.id)}" data-id="${esc(f.id)}" aria-current="${f.id===cur}"><span class="k">${f.kind==='cas'?'Cas':'Cours'}</span><span>${esc(f.title)}</span></a>`).join('')});
+  $('nav').innerHTML=h||'<div class="empty">Aucun résultat.</div>';
+}
+function go(id){ cur=id; try{history.replaceState(null,'','#'+id)}catch(e){location.hash=id} render(); window.scrollTo(0,0); $('nav').classList.remove('open'); $('menu').setAttribute('aria-expanded','false') }
+document.addEventListener('click',e=>{const a=e.target.closest('#nav a'); if(a){e.preventDefault(); go(a.dataset.id)}});
+$('menu').onclick=()=>{const o=$('nav').classList.toggle('open'); $('menu').setAttribute('aria-expanded',String(o))};
+$('test').onclick=()=>{test=!test; $('test').setAttribute('aria-pressed',String(test)); document.querySelectorAll('details.why-d').forEach(d=>{ if(!d.closest('.calc')) d.open=!test })};
+let st; $('q').addEventListener('input',()=>{clearTimeout(st);st=setTimeout(()=>{query=$('q').value.trim(); nav(); render()},180)});
+window.addEventListener('hashchange',()=>{const id=location.hash.slice(1); if(id&&F.some(f=>f.id===id)){cur=id;render()}});
+fetch('data.json').then(r=>r.json()).then(d=>{
+  F=d.filter(f=>CH.includes(f.chap)).sort((a,b)=>CH.indexOf(a.chap)-CH.indexOf(b.chap)||0);
+  F.forEach(f=>{f._t=JSON.stringify(f).toLowerCase()});
+  const cas=F.filter(f=>f.kind==='cas').length;
+  $('sub').textContent=`${F.length} fiches · ${cas} cas et ${F.length-cas} cours · chaque écriture est expliquée`;
+  const h=location.hash.slice(1); cur=F.some(f=>f.id===h)?h:(F[0]&&F[0].id);
+  nav(); render();
+}).catch(()=>{$('main').innerHTML='<div class="card empty">Les fiches n’ont pas pu être chargées. Rechargez la page.</div>'});
+})();
+</script>
+</body>
+</html>
